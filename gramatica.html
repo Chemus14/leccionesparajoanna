@@ -1,0 +1,1612 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1.0"
+    />
+    <title>Gramática por Niveles – EspañolPL</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="css/portal.css"
+    />
+    <style>
+      .page-hero {
+        padding: 3rem 0 2.5rem;
+      }
+      .page-hero h1 {
+        font-family: 'Fraunces', serif;
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.5rem;
+      }
+      .page-hero h1 em {
+        font-style: italic;
+        color: var(--accent4);
+      }
+      .page-hero p {
+        color: var(--muted);
+        font-size: 0.95rem;
+        max-width: 520px;
+        line-height: 1.7;
+      }
+      /* Level pills */
+      .level-pills {
+        display: flex;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+      }
+      .lpill {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 0.38rem 0.95rem;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .lpill:hover,
+      .lpill.active {
+        color: #fff;
+      }
+      /* Search */
+      .search-wrap {
+        position: relative;
+        margin-bottom: 2rem;
+      }
+      .search-wrap .s-icon {
+        position: absolute;
+        left: 1.1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        pointer-events: none;
+        font-size: 0.9rem;
+      }
+      .search-input {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--text);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.9rem;
+        padding: 0.7rem 1.2rem 0.7rem 2.8rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .search-input:focus {
+        border-color: var(--accent4);
+      }
+      .search-input::placeholder {
+        color: var(--muted);
+      }
+      /* Level block */
+      .lblock {
+        margin-bottom: 2.8rem;
+        scroll-margin-top: 80px;
+      }
+      .lblock-header {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin-bottom: 1.1rem;
+        flex-wrap: wrap;
+      }
+      .lbadge {
+        color: #fff;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.32rem 0.85rem;
+        border-radius: 999px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .lname {
+        font-family: 'Fraunces', serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+      .lsub {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 0.1rem;
+      }
+      .lline {
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+        min-width: 16px;
+      }
+      /* Exercise rows */
+      .ex-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .ex-row {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        align-items: stretch;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .ex-row:hover {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+      .ex-stripe {
+        width: 4px;
+        flex-shrink: 0;
+      }
+      .ex-body {
+        padding: 0.85rem 1.15rem;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        flex-wrap: wrap;
+      }
+      .ex-num {
+        font-size: 0.7rem;
+        color: var(--muted);
+        font-weight: 700;
+        width: 1.6rem;
+        flex-shrink: 0;
+      }
+      .ex-title {
+        font-size: 0.91rem;
+        font-weight: 500;
+        flex: 1;
+        min-width: 150px;
+      }
+      .ex-tags {
+        display: flex;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+        margin-left: auto;
+      }
+      .ex-tag {
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.18rem 0.5rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .ex-arrow {
+        padding: 0 0.9rem;
+        display: flex;
+        align-items: center;
+        color: var(--muted);
+        transition: color 0.2s;
+        font-size: 0.9rem;
+      }
+      .ex-row:hover .ex-arrow {
+        color: var(--accent2);
+      }
+      @media (max-width: 600px) {
+        .ex-tags {
+          display: none;
+        }
+        .lline {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="portal-nav">
+      <a
+        class="logo"
+        href="index.html"
+        >Español<em>PL</em></a
+      >
+      <ul class="nav-links">
+        <li>
+          <a
+            href="index.html"
+            class="_portal_nav_link"
+            >Inicio</a
+          >
+        </li>
+        <li>
+          <a
+            href="gramatica.html"
+            class="_portal_nav_link"
+            >Gramática</a
+          >
+        </li>
+        <li>
+          <a
+            href="index.html#lexico"
+            class="_portal_nav_link"
+            >Léxico</a
+          >
+        </li>
+        <li>
+          <a
+            href="index.html#vocabulario"
+            class="_portal_nav_link"
+            >Vocabulario</a
+          >
+        </li>
+        <li>
+          <a
+            href="index.html#vocab-section"
+            class="_portal_nav_link"
+            >Mi caja 📦</a
+          >
+        </li>
+      </ul>
+      <div class="nav-right">
+        <a
+          class="nav-vocab-pill"
+          href="index.html#vocab-section"
+        >
+          📦&thinsp;Vocabulario
+          <span
+            class="pill-count"
+            id="_nav_vocab_count"
+            >0</span
+          >
+        </a>
+      </div>
+    </nav>
+
+    <div class="page-wrap">
+      <div class="page-hero fade-up">
+        <div class="breadcrumb">
+          <a href="index.html">EspañolPL</a><span>›</span> Gramática
+        </div>
+        <h1>Ejercicios de <em>Gramática</em></h1>
+        <p>
+          Selecciona tu nivel o usa el buscador. Desde las primeras letras hasta
+          el dominio avanzado.
+        </p>
+      </div>
+
+      <!-- LEVEL PILLS -->
+      <nav
+        class="level-pills"
+        aria-label="Niveles"
+      >
+        <a
+          class="lpill"
+          href="#prim12"
+          style="--c: #f59e0b"
+          >1.º–2.º Primaria</a
+        >
+        <a
+          class="lpill"
+          href="#prim34"
+          style="--c: #f97316"
+          >3.º–4.º Primaria</a
+        >
+        <a
+          class="lpill"
+          href="#prim56"
+          style="--c: #ef4444"
+          >5.º–6.º Primaria</a
+        >
+        <a
+          class="lpill"
+          href="#eso1"
+          style="--c: #8b5cf6"
+          >1.º ESO</a
+        >
+        <a
+          class="lpill"
+          href="#eso2"
+          style="--c: #6366f1"
+          >2.º ESO</a
+        >
+        <a
+          class="lpill"
+          href="#eso3"
+          style="--c: #3b82f6"
+          >3.º ESO</a
+        >
+        <a
+          class="lpill"
+          href="#eso4"
+          style="--c: #0ea5e9"
+          >4.º ESO</a
+        >
+        <a
+          class="lpill"
+          href="#bach1"
+          style="--c: #10b981"
+          >1.º Bachillerato</a
+        >
+        <a
+          class="lpill"
+          href="#bach2"
+          style="--c: #059669"
+          >2.º Bachillerato</a
+        >
+      </nav>
+
+      <!-- SEARCH -->
+      <div class="search-wrap">
+        <span class="s-icon">🔍</span>
+        <input
+          class="search-input"
+          id="search-input"
+          type="text"
+          placeholder="Buscar ejercicio por nombre o etiqueta…"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- ─── LEVELS ──────────────────────────────────────── -->
+
+      <section
+        class="lblock"
+        id="prim12"
+      >
+        <div class="lblock-header">
+          <span
+            class="lbadge"
+            style="background: #f59e0b"
+            >1.º – 2.º</span
+          >
+          <div>
+            <div class="lname">Primaria – Ciclo Inicial</div>
+            <div class="lsub">6–8 años · Primeras estructuras de la lengua</div>
+          </div>
+          <div class="lline"></div>
+        </div>
+        <div class="ex-list">
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            style="--c: #f59e0b"
+            ><div
+              class="ex-stripe"
+              style="background: #f59e0b"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">01</span
+              ><span class="ex-title"
+                >Reconocer sustantivos en oraciones simples</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">sustantivos</span
+                ><span class="ex-tag">A0</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            style="--c: #f59e0b"
+            ><div
+              class="ex-stripe"
+              style="background: #f59e0b"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">02</span
+              ><span class="ex-title"
+                >El artículo determinado: el / la / los / las</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">artículo</span
+                ><span class="ex-tag">A0</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            style="--c: #f59e0b"
+            ><div
+              class="ex-stripe"
+              style="background: #f59e0b"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">03</span
+              ><span class="ex-title"
+                >Verbos básicos en presente: ser, estar, tener</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">verbos</span
+                ><span class="ex-tag">presente</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            style="--c: #f59e0b"
+            ><div
+              class="ex-stripe"
+              style="background: #f59e0b"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">04</span
+              ><span class="ex-title"
+                >Singular y plural de sustantivos comunes</span
+              >
+              <div class="ex-tags"><span class="ex-tag">morfología</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            style="--c: #f59e0b"
+            ><div
+              class="ex-stripe"
+              style="background: #f59e0b"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">05</span
+              ><span class="ex-title"
+                >Adjetivos calificativos: grande, pequeño, bonito…</span
+              >
+              <div class="ex-tags"><span class="ex-tag">adjetivos</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="lblock"
+        id="prim34"
+      >
+        <div class="lblock-header">
+          <span
+            class="lbadge"
+            style="background: #f97316"
+            >3.º – 4.º</span
+          >
+          <div>
+            <div class="lname">Primaria – Ciclo Medio</div>
+            <div class="lsub">
+              8–10 años · Ampliación morfológica y sintáctica
+            </div>
+          </div>
+          <div class="lline"></div>
+        </div>
+        <div class="ex-list">
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #f97316"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">01</span
+              ><span class="ex-title"
+                >Conjugación de verbos regulares en presente (-ar)</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">presente</span
+                ><span class="ex-tag">A1</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #f97316"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">02</span
+              ><span class="ex-title"
+                >Conjugación de verbos regulares en presente (-er / -ir)</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">presente</span
+                ><span class="ex-tag">A1</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #f97316"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">03</span
+              ><span class="ex-title"
+                >Concordancia del adjetivo con el sustantivo</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">concordancia</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #f97316"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">04</span
+              ><span class="ex-title"
+                >Los pronombres personales: yo, tú, él, ella…</span
+              >
+              <div class="ex-tags"><span class="ex-tag">pronombres</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #f97316"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">05</span
+              ><span class="ex-title"
+                >Preguntar y responder: ¿Qué?, ¿Quién?, ¿Dónde?</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">interrogativas</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #f97316"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">06</span
+              ><span class="ex-title"
+                >Sujeto y predicado: identificación en oraciones simples</span
+              >
+              <div class="ex-tags"><span class="ex-tag">sintaxis</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="lblock"
+        id="prim56"
+      >
+        <div class="lblock-header">
+          <span
+            class="lbadge"
+            style="background: #ef4444"
+            >5.º – 6.º</span
+          >
+          <div>
+            <div class="lname">Primaria – Ciclo Superior</div>
+            <div class="lsub">
+              10–12 años · Tiempos verbales y estructura oracional
+            </div>
+          </div>
+          <div class="lline"></div>
+        </div>
+        <div class="ex-list">
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #ef4444"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">01</span
+              ><span class="ex-title"
+                >Pretérito indefinido: verbos regulares</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">indefinido</span
+                ><span class="ex-tag">A2</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #ef4444"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">02</span
+              ><span class="ex-title"
+                >Pretérito imperfecto: usos y formas regulares</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">imperfecto</span
+                ><span class="ex-tag">A2</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #ef4444"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">03</span
+              ><span class="ex-title"
+                >Futuro simple: hablar de planes y predicciones</span
+              >
+              <div class="ex-tags"><span class="ex-tag">futuro</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #ef4444"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">04</span
+              ><span class="ex-title"
+                >Los determinantes: artículos, posesivos y demostrativos</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">determinantes</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #ef4444"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">05</span
+              ><span class="ex-title"
+                >Oraciones coordinadas: y, pero, o, sino</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">coordinación</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #ef4444"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">06</span
+              ><span class="ex-title"
+                >Mayúsculas y signos de puntuación básicos</span
+              >
+              <div class="ex-tags"><span class="ex-tag">ortografía</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="lblock"
+        id="eso1"
+      >
+        <div class="lblock-header">
+          <span
+            class="lbadge"
+            style="background: #8b5cf6"
+            >1.º ESO</span
+          >
+          <div>
+            <div class="lname">Educación Secundaria Obligatoria</div>
+            <div class="lsub">
+              12–13 años · A2–B1 · Consolidación gramatical
+            </div>
+          </div>
+          <div class="lline"></div>
+        </div>
+        <div class="ex-list">
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #8b5cf6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">01</span
+              ><span class="ex-title"
+                >Presente de indicativo: verbos irregulares frecuentes</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">presente</span
+                ><span class="ex-tag">irregular</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #8b5cf6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">02</span
+              ><span class="ex-title"
+                >Ser vs. Estar: usos contrastados con ejercicios</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">ser/estar</span
+                ><span class="ex-tag">A2</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #8b5cf6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">03</span
+              ><span class="ex-title"
+                >Indefinido: irregulares (ir, ser, hacer, tener…)</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">indefinido</span
+                ><span class="ex-tag">irregular</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #8b5cf6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">04</span
+              ><span class="ex-title"
+                >Complemento directo e indirecto: identificación</span
+              >
+              <div class="ex-tags"><span class="ex-tag">sintaxis</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #8b5cf6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">05</span
+              ><span class="ex-title"
+                >Los clíticos: lo, la, le, los, las, les</span
+              >
+              <div class="ex-tags"><span class="ex-tag">pronombres</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #8b5cf6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">06</span
+              ><span class="ex-title"
+                >Perífrasis verbales: ir a + infinitivo, estar + gerundio</span
+              >
+              <div class="ex-tags"><span class="ex-tag">perífrasis</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #8b5cf6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">07</span
+              ><span class="ex-title"
+                >Ortografía: b/v, g/j, uso de la tilde</span
+              >
+              <div class="ex-tags"><span class="ex-tag">ortografía</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="lblock"
+        id="eso2"
+      >
+        <div class="lblock-header">
+          <span
+            class="lbadge"
+            style="background: #6366f1"
+            >2.º ESO</span
+          >
+          <div>
+            <div class="lname">Educación Secundaria Obligatoria</div>
+            <div class="lsub">
+              13–14 años · B1 · Tiempos del pasado y estructuras complejas
+            </div>
+          </div>
+          <div class="lline"></div>
+        </div>
+        <div class="ex-list">
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #6366f1"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">01</span
+              ><span class="ex-title"
+                >Indefinido vs. Imperfecto: contraste y uso</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">pasado</span><span class="ex-tag">B1</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #6366f1"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">02</span
+              ><span class="ex-title"
+                >Pretérito perfecto compuesto: formas y usos</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">perfecto</span
+                ><span class="ex-tag">B1</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #6366f1"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">03</span
+              ><span class="ex-title">El imperativo afirmativo y negativo</span>
+              <div class="ex-tags"><span class="ex-tag">imperativo</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #6366f1"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">04</span
+              ><span class="ex-title"
+                >El condicional simple: formas y usos básicos</span
+              >
+              <div class="ex-tags"><span class="ex-tag">condicional</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #6366f1"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">05</span
+              ><span class="ex-title"
+                >Oraciones causales: porque, ya que, puesto que</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">subordinadas</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #6366f1"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">06</span
+              ><span class="ex-title"
+                >★ 20 ejercicios interactivos de verbos en frases</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">verbos</span
+                ><span class="ex-tag">interactivo</span
+                ><span class="ex-tag">★</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #6366f1"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">07</span
+              ><span class="ex-title"
+                >Presente de subjuntivo: formas regulares e irregulares</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">subjuntivo</span
+                ><span class="ex-tag">B1</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #6366f1"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">08</span
+              ><span class="ex-title"
+                >Oraciones finales: para que, a fin de que + subjuntivo</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">subordinadas</span
+                ><span class="ex-tag">subjuntivo</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="lblock"
+        id="eso3"
+      >
+        <div class="lblock-header">
+          <span
+            class="lbadge"
+            style="background: #3b82f6"
+            >3.º ESO</span
+          >
+          <div>
+            <div class="lname">Educación Secundaria Obligatoria</div>
+            <div class="lsub">14–15 años · B1+ · Subjuntivo y discurso</div>
+          </div>
+          <div class="lline"></div>
+        </div>
+        <div class="ex-list">
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #3b82f6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">01</span
+              ><span class="ex-title"
+                >Subjuntivo en oraciones sustantivas: querer, esperar, pedir
+                que…</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">subjuntivo</span
+                ><span class="ex-tag">B1+</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #3b82f6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">02</span
+              ><span class="ex-title"
+                >Oraciones temporales con subjuntivo: cuando, antes de
+                que…</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">subordinadas</span
+                ><span class="ex-tag">subjuntivo</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #3b82f6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">03</span
+              ><span class="ex-title"
+                >Pretérito pluscuamperfecto: forma y usos</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">pluscuamperfecto</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #3b82f6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">04</span
+              ><span class="ex-title"
+                >El discurso indirecto: transformación de citas</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">discurso</span
+                ><span class="ex-tag">B2</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #3b82f6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">05</span
+              ><span class="ex-title"
+                >Voz pasiva: ser + participio, se pasiva</span
+              >
+              <div class="ex-tags"><span class="ex-tag">pasiva</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #3b82f6"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">06</span
+              ><span class="ex-title"
+                >Conectores textuales: sin embargo, por tanto, no
+                obstante…</span
+              >
+              <div class="ex-tags"><span class="ex-tag">cohesión</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="lblock"
+        id="eso4"
+      >
+        <div class="lblock-header">
+          <span
+            class="lbadge"
+            style="background: #0ea5e9"
+            >4.º ESO</span
+          >
+          <div>
+            <div class="lname">Educación Secundaria Obligatoria</div>
+            <div class="lsub">15–16 años · B2 · Estructuras avanzadas</div>
+          </div>
+          <div class="lline"></div>
+        </div>
+        <div class="ex-list">
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #0ea5e9"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">01</span
+              ><span class="ex-title"
+                >Imperfecto de subjuntivo: formas en -ra y -se</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">subjuntivo</span
+                ><span class="ex-tag">B2</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #0ea5e9"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">02</span
+              ><span class="ex-title"
+                >Oraciones condicionales: tipos 1, 2 y 3</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">condicional</span
+                ><span class="ex-tag">B2</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #0ea5e9"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">03</span
+              ><span class="ex-title"
+                >Oraciones concesivas: aunque, a pesar de que…</span
+              >
+              <div class="ex-tags"><span class="ex-tag">concesivas</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #0ea5e9"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">04</span
+              ><span class="ex-title"
+                >El condicional compuesto: habría + participio</span
+              >
+              <div class="ex-tags"><span class="ex-tag">condicional</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #0ea5e9"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">05</span
+              ><span class="ex-title"
+                >Proposiciones de relativo: que, quien, el cual, cuyo</span
+              >
+              <div class="ex-tags"><span class="ex-tag">relativos</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #0ea5e9"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">06</span
+              ><span class="ex-title"
+                >Análisis sintáctico de oraciones compuestas</span
+              >
+              <div class="ex-tags"><span class="ex-tag">sintaxis</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="lblock"
+        id="bach1"
+      >
+        <div class="lblock-header">
+          <span
+            class="lbadge"
+            style="background: #10b981"
+            >1.º Bach.</span
+          >
+          <div>
+            <div class="lname">1.º de Bachillerato</div>
+            <div class="lsub">
+              16–17 años · C1 · Dominio gramatical y textual
+            </div>
+          </div>
+          <div class="lline"></div>
+        </div>
+        <div class="ex-list">
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #10b981"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">01</span
+              ><span class="ex-title"
+                >Todos los tiempos verbales: tabla y ejercicios integrados</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">verbos</span><span class="ex-tag">C1</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #10b981"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">02</span
+              ><span class="ex-title"
+                >Modalidad: deber, poder, haber de + infinitivo</span
+              >
+              <div class="ex-tags"><span class="ex-tag">perífrasis</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #10b981"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">03</span
+              ><span class="ex-title"
+                >Estilo indirecto: cambios temporales y pronominales</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">discurso</span
+                ><span class="ex-tag">C1</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #10b981"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">04</span
+              ><span class="ex-title"
+                >Análisis morfosintáctico completo de oraciones</span
+              >
+              <div class="ex-tags"><span class="ex-tag">sintaxis</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #10b981"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">05</span
+              ><span class="ex-title"
+                >Tipología textual: argumentativo, expositivo, narrativo</span
+              >
+              <div class="ex-tags"><span class="ex-tag">textos</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #10b981"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">06</span
+              ><span class="ex-title"
+                >Figuras retóricas: metáfora, metonimia, hipérbole…</span
+              >
+              <div class="ex-tags"><span class="ex-tag">retórica</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="lblock"
+        id="bach2"
+      >
+        <div class="lblock-header">
+          <span
+            class="lbadge"
+            style="background: #059669"
+            >2.º Bach.</span
+          >
+          <div>
+            <div class="lname">
+              2.º de Bachillerato · Preparación Selectividad
+            </div>
+            <div class="lsub">17–18 años · C1–C2 · Nivel avanzado y PAU</div>
+          </div>
+          <div class="lline"></div>
+        </div>
+        <div class="ex-list">
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #059669"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">01</span
+              ><span class="ex-title"
+                >Sintaxis oracional avanzada: subordinación múltiple</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">sintaxis</span
+                ><span class="ex-tag">C2</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #059669"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">02</span
+              ><span class="ex-title"
+                >Comentario de texto: estructura y cohesión</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">texto</span
+                ><span class="ex-tag">selectividad</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #059669"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">03</span
+              ><span class="ex-title"
+                >Historia de la lengua española: rasgos fonológicos</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">historia</span
+                ><span class="ex-tag">lingüística</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #059669"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">04</span
+              ><span class="ex-title"
+                >Variedades del español: dialectos y español de América</span
+              >
+              <div class="ex-tags"><span class="ex-tag">variación</span></div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #059669"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">05</span
+              ><span class="ex-title"
+                >Redacción argumentativa modelo selectividad</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">escritura</span
+                ><span class="ex-tag">selectividad</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+          <a
+            class="ex-row"
+            href="ejercicios-espanol.html"
+            ><div
+              class="ex-stripe"
+              style="background: #059669"
+            ></div>
+            <div class="ex-body">
+              <span class="ex-num">06</span
+              ><span class="ex-title"
+                >Prueba completa estilo PAU: análisis + redacción</span
+              >
+              <div class="ex-tags">
+                <span class="ex-tag">examen</span><span class="ex-tag">★</span>
+              </div>
+            </div>
+            <div class="ex-arrow">›</div></a
+          >
+        </div>
+      </section>
+    </div>
+    <!-- /page-wrap -->
+
+    <footer class="portal-footer">
+      <a
+        class="footer-logo"
+        href="index.html"
+        >Español<em>PL</em></a
+      >
+      <ul class="footer-links">
+        <li><a href="gramatica.html">Gramática</a></li>
+        <li><a href="index.html#lexico">Léxico</a></li>
+        <li><a href="index.html#vocab-section">Mi vocabulario</a></li>
+      </ul>
+      <p class="footer-copy">
+        Portal educativo de español para estudiantes polacos · Uso académico
+      </p>
+    </footer>
+
+    <script src="js/portal.js"></script>
+    <script>
+      /* ── SEARCH ── */
+      document
+        .getElementById('search-input')
+        .addEventListener('input', function () {
+          const q = this.value.toLowerCase().trim()
+          document.querySelectorAll('.ex-row').forEach((row) => {
+            const txt = row.querySelector('.ex-title').textContent.toLowerCase()
+            const tags = Array.from(row.querySelectorAll('.ex-tag'))
+              .map((t) => t.textContent.toLowerCase())
+              .join(' ')
+            row.style.display =
+              !q || txt.includes(q) || tags.includes(q) ? '' : 'none'
+          })
+          document.querySelectorAll('.lblock').forEach((block) => {
+            const any = Array.from(block.querySelectorAll('.ex-row')).some(
+              (r) => r.style.display !== 'none'
+            )
+            block.style.display = !q || any ? '' : 'none'
+          })
+        })
+
+      /* ── ACTIVE PILL ON SCROLL ── */
+      const pills = document.querySelectorAll('.lpill')
+      const sections = document.querySelectorAll('.lblock')
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              pills.forEach((p) => p.classList.remove('active'))
+              const t = document.querySelector(`.lpill[href="#${e.target.id}"]`)
+              if (t) {
+                t.classList.add('active')
+                t.style.background = t.style.getPropertyValue('--c') || ''
+                t.style.borderColor = t.style.getPropertyValue('--c') || ''
+              }
+            }
+          })
+        },
+        { rootMargin: '-25% 0px -65% 0px' }
+      )
+      sections.forEach((s) => obs.observe(s))
+    </script>
+  </body>
+</html>

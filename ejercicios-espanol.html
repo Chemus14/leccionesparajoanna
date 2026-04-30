@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Ejercicios de Español – 2º ESO</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ──────────────────────────────────────────
+       VARIABLES & RESET
+    ────────────────────────────────────────── */
+      :root {
+        --bg: #fdf8f0;
+        --surface: #ffffff;
+        --border: #e8dcc8;
+        --accent: #c0392b;
+        --accent2: #2c7a4b;
+        --accent3: #1a5276;
+        --text: #1c1c1c;
+        --muted: #6b5e4e;
+        --ok: #27ae60;
+        --err: #c0392b;
+        --ok-bg: #eafaf1;
+        --err-bg: #fdf2f2;
+        --gold: #b7860b;
+        --radius: 12px;
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Lato', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      /* ──────────────────────────────────────────
+       HERO HEADER
+    ────────────────────────────────────────── */
+      header {
+        background: linear-gradient(
+          135deg,
+          #1a1a2e 0%,
+          #16213e 50%,
+          #0f3460 100%
+        );
+        color: #fff;
+        padding: 3rem 1.5rem 2.5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(192, 57, 43, 0.25) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 30%,
+            rgba(39, 174, 96, 0.15) 0%,
+            transparent 55%
+          );
+        pointer-events: none;
+      }
+
+      .header-badge {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        margin-bottom: 1.1rem;
+      }
+
+      header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        font-weight: 900;
+        line-height: 1.15;
+        margin-bottom: 0.6rem;
+        letter-spacing: -0.02em;
+      }
+
+      header h1 span {
+        color: #f39c12;
+      }
+
+      header p {
+        font-size: 1rem;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.75);
+        max-width: 520px;
+        margin: 0 auto 1.6rem;
+        line-height: 1.7;
+      }
+
+      .header-meta {
+        display: flex;
+        gap: 0.8rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.75rem;
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        letter-spacing: 0.05em;
+      }
+
+      /* ──────────────────────────────────────────
+       INSTRUCTIONS BAR
+    ────────────────────────────────────────── */
+      .instructions {
+        background: var(--accent3);
+        color: #fff;
+        text-align: center;
+        padding: 0.85rem 1.5rem;
+        font-size: 0.88rem;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+      }
+
+      .instructions strong {
+        font-weight: 700;
+      }
+
+      /* ──────────────────────────────────────────
+       MAIN LAYOUT
+    ────────────────────────────────────────── */
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 2.5rem 1.2rem 4rem;
+      }
+
+      /* ──────────────────────────────────────────
+       EXERCISE CARD
+    ────────────────────────────────────────── */
+      .exercise-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 1.4rem 1.6rem;
+        margin-bottom: 1.1rem;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+        position: relative;
+      }
+
+      .exercise-card:hover {
+        border-color: #c8b89a;
+        box-shadow: 0 6px 32px rgba(0, 0, 0, 0.11);
+      }
+
+      .exercise-card.correct {
+        border-color: var(--ok);
+        background: var(--ok-bg);
+      }
+
+      .exercise-card.incorrect {
+        border-color: var(--err);
+        background: var(--err-bg);
+      }
+
+      .ex-number {
+        position: absolute;
+        top: -14px;
+        left: 18px;
+        background: var(--accent3);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+      }
+
+      .exercise-card.correct .ex-number {
+        background: var(--ok);
+      }
+      .exercise-card.incorrect .ex-number {
+        background: var(--err);
+      }
+
+      .sentence {
+        font-size: 1.05rem;
+        line-height: 1.9;
+        color: var(--text);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.3rem 0.25rem;
+        margin-top: 0.5rem;
+      }
+
+      .sentence span {
+        white-space: pre;
+      }
+
+      /* Input inside sentence */
+      .fill-input {
+        border: none;
+        border-bottom: 2.5px solid #b0a090;
+        background: transparent;
+        font-family: 'Lato', sans-serif;
+        font-size: 1rem;
+        color: var(--text);
+        padding: 0.1rem 0.3rem;
+        width: 130px;
+        text-align: center;
+        outline: none;
+        transition: border-color 0.2s;
+        border-radius: 0;
+      }
+
+      .fill-input:focus {
+        border-color: var(--accent3);
+      }
+
+      .fill-input.input-ok {
+        border-color: var(--ok);
+        color: var(--ok);
+        font-weight: 700;
+      }
+
+      .fill-input.input-err {
+        border-color: var(--err);
+        color: var(--err);
+        font-weight: 700;
+      }
+
+      .hint-verb {
+        font-size: 0.78rem;
+        color: var(--gold);
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+
+      /* Feedback below card */
+      .feedback {
+        display: none;
+        margin-top: 0.9rem;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        background: #fff3f3;
+        border-left: 4px solid var(--err);
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: #5a1a1a;
+      }
+
+      .feedback .correct-answer {
+        font-weight: 700;
+        color: var(--accent2);
+      }
+
+      .feedback .explanation {
+        margin-top: 0.3rem;
+        color: #6b2c2c;
+      }
+
+      .feedback-icon {
+        margin-right: 0.35rem;
+      }
+
+      /* ──────────────────────────────────────────
+       SCORE BANNER
+    ────────────────────────────────────────── */
+      #score-banner {
+        display: none;
+        text-align: center;
+        padding: 1.8rem;
+        background: linear-gradient(135deg, #0f3460, #1a5276);
+        color: #fff;
+        border-radius: var(--radius);
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 32px rgba(15, 52, 96, 0.35);
+      }
+
+      #score-banner .score-num {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #f1c40f;
+        line-height: 1;
+      }
+
+      #score-banner .score-label {
+        font-size: 1rem;
+        opacity: 0.85;
+        margin-top: 0.4rem;
+      }
+
+      #score-banner .score-msg {
+        font-size: 0.9rem;
+        margin-top: 0.7rem;
+        opacity: 0.75;
+        font-style: italic;
+      }
+
+      /* ──────────────────────────────────────────
+       BUTTONS
+    ────────────────────────────────────────── */
+      .btn-area {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2.2rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: 'Lato', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 0.85rem 2.2rem;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s,
+          opacity 0.15s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      }
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(192, 57, 43, 0.4);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--accent3);
+        border: 2px solid var(--accent3);
+      }
+
+      /* ──────────────────────────────────────────
+       PROGRESS BAR
+    ────────────────────────────────────────── */
+      .progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.8rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .progress-bar-bg {
+        flex: 1;
+        height: 6px;
+        background: var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent3), var(--accent2));
+        width: 0%;
+        border-radius: 999px;
+        transition: width 0.4s ease;
+      }
+
+      /* ──────────────────────────────────────────
+       FOOTER
+    ────────────────────────────────────────── */
+      footer {
+        text-align: center;
+        padding: 1.5rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+      }
+
+      /* ──────────────────────────────────────────
+       RESPONSIVE
+    ────────────────────────────────────────── */
+      @media (max-width: 600px) {
+        header {
+          padding: 2.2rem 1rem 1.8rem;
+        }
+        main {
+          padding: 1.5rem 0.8rem 3rem;
+        }
+        .exercise-card {
+          padding: 1.2rem 1rem;
+        }
+        .fill-input {
+          width: 100px;
+        }
+        .btn {
+          font-size: 0.9rem;
+          padding: 0.75rem 1.6rem;
+        }
+      }
+
+      /* ──────────────────────────────────────────
+       ANIMATIONS
+    ────────────────────────────────────────── */
+      @keyframes fadeSlide {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .exercise-card {
+        animation: fadeSlide 0.4s ease both;
+      }
+
+      /* stagger */
+      .exercise-card:nth-child(1) {
+        animation-delay: 0.03s;
+      }
+      .exercise-card:nth-child(2) {
+        animation-delay: 0.06s;
+      }
+      .exercise-card:nth-child(3) {
+        animation-delay: 0.09s;
+      }
+      .exercise-card:nth-child(4) {
+        animation-delay: 0.12s;
+      }
+      .exercise-card:nth-child(5) {
+        animation-delay: 0.15s;
+      }
+      .exercise-card:nth-child(6) {
+        animation-delay: 0.18s;
+      }
+      .exercise-card:nth-child(7) {
+        animation-delay: 0.21s;
+      }
+      .exercise-card:nth-child(8) {
+        animation-delay: 0.24s;
+      }
+      .exercise-card:nth-child(9) {
+        animation-delay: 0.27s;
+      }
+      .exercise-card:nth-child(10) {
+        animation-delay: 0.3s;
+      }
+      .exercise-card:nth-child(11) {
+        animation-delay: 0.33s;
+      }
+      .exercise-card:nth-child(12) {
+        animation-delay: 0.36s;
+      }
+      .exercise-card:nth-child(13) {
+        animation-delay: 0.39s;
+      }
+      .exercise-card:nth-child(14) {
+        animation-delay: 0.42s;
+      }
+      .exercise-card:nth-child(15) {
+        animation-delay: 0.45s;
+      }
+      .exercise-card:nth-child(16) {
+        animation-delay: 0.48s;
+      }
+      .exercise-card:nth-child(17) {
+        animation-delay: 0.51s;
+      }
+      .exercise-card:nth-child(18) {
+        animation-delay: 0.54s;
+      }
+      .exercise-card:nth-child(19) {
+        animation-delay: 0.57s;
+      }
+      .exercise-card:nth-child(20) {
+        animation-delay: 0.6s;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ─── HEADER ─────────────────────────────────────────── -->
+    <header>
+      <div class="header-badge">Actividad Interactiva</div>
+      <h1>Ejercicios de <span>Español</span></h1>
+      <p>
+        Práctica de verbos: completa las frases con la forma correcta del verbo
+        que aparece entre paréntesis.
+      </p>
+      <div class="header-meta">
+        <span class="tag">📚 2.º ESO</span>
+        <span class="tag">🔤 20 ejercicios</span>
+        <span class="tag">⏱ ~15 minutos</span>
+      </div>
+    </header>
+
+    <div class="instructions">
+      Escribe la forma verbal correcta en cada hueco. El infinitivo del verbo
+      que debes conjugar aparece en <strong>color dorado</strong> junto al
+      espacio. Cuando termines, pulsa <strong>"Corregir ejercicios"</strong>.
+    </div>
+
+    <!-- ─── MAIN ───────────────────────────────────────────── -->
+    <main>
+      <!-- Progress -->
+      <div class="progress-wrap">
+        <span id="progress-text">0 / 20 completados</span>
+        <div class="progress-bar-bg">
+          <div
+            class="progress-bar-fill"
+            id="progress-fill"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Score banner (hidden until correction) -->
+      <div id="score-banner">
+        <div
+          class="score-num"
+          id="score-num"
+        >
+          —
+        </div>
+        <div class="score-label">Respuestas correctas de 20</div>
+        <div
+          class="score-msg"
+          id="score-msg"
+        ></div>
+      </div>
+
+      <!-- ── EXERCISES ──────────────────────────────────────── -->
+      <div id="exercises-container"></div>
+
+      <!-- ── BUTTONS ───────────────────────────────────────── -->
+      <div class="btn-area">
+        <button
+          class="btn btn-primary"
+          id="btn-correct"
+        >
+          ✅ Corregir ejercicios
+        </button>
+        <button
+          class="btn btn-secondary"
+          id="btn-reset"
+        >
+          🔄 Reiniciar
+        </button>
+      </div>
+    </main>
+
+    <footer>
+      Ejercicios de lengua española · Nivel 2.º ESO · Uso educativo
+    </footer>
+
+    <script>
+      /* ──────────────────────────────────────────────────────────
+   DATA – 20 exercises
+   Each exercise: { before, verb, hint(=infinitive), after, answer, explanation }
+   'answer' can be an array to accept multiple valid forms
+────────────────────────────────────────────────────────── */
+      const exercises = [
+        {
+          before: 'Ayer, María',
+          verb: 'comer',
+          after: 'una pizza deliciosa con sus amigos.',
+          answer: ['comió'],
+          explanation:
+            'Podmiot to «María» (3. osoba liczby pojedynczej). Czasownik <em>comer</em> w czasie przeszłym dokonanym (pretérito indefinido): yo comí, tú comiste, él/ella <strong>comió</strong>. Używamy tego czasu, bo czynność miała miejsce w konkretnym momencie w przeszłości («ayer» = wczoraj).'
+        },
+        {
+          before: 'Nosotros',
+          verb: 'ir',
+          after: 'al cine todos los viernes por la tarde.',
+          answer: ['vamos'],
+          explanation:
+            'Podmiot to «nosotros» (my). Czasownik <em>ir</em> w czasie teraźniejszym (presente): yo voy, tú vas, él va, nosotros <strong>vamos</strong>. Używamy czasu teraźniejszego, ponieważ zdanie opisuje czynność powtarzającą się regularnie («todos los viernes» = każdy piątek).'
+        },
+        {
+          before: 'Cuando',
+          verb: 'llegar',
+          after: 'a casa, me ducho siempre.',
+          answer: ['llego'],
+          explanation:
+            'Domyślny podmiot to «yo» (ja). Czasownik <em>llegar</em> w czasie teraźniejszym, 1. osoba liczby pojedynczej: <strong>llego</strong>. W zdaniach warunkowych wyrażających nawyk używamy czasu teraźniejszego w obu częściach zdania.'
+        },
+        {
+          before: 'El año pasado, vosotros',
+          verb: 'estudiar',
+          after: 'mucho para los exámenes finales.',
+          answer: ['estudiasteis'],
+          explanation:
+            'Podmiot to «vosotros» (wy). Czasownik <em>estudiar</em> w pretérito indefinido, 2. osoba liczby mnogiej: <strong>estudiasteis</strong>. Uwaga: ta forma nie ma akcentu graficznego (tildy), w odróżnieniu od czasu teraźniejszego «estudiáis».'
+        },
+        {
+          before: 'Si tuvieras tiempo,',
+          verb: 'poder',
+          after: 'terminar el proyecto esta tarde.',
+          answer: ['podrías'],
+          explanation:
+            'Spójnik «si» z imperfecto de subjuntivo («tuvieras») wymaga trybu warunkowego (condicional simple) w zdaniu głównym: <em>poder</em> → <strong>podrías</strong>. To struktura warunkowa typu 2 – wyraża sytuację mało prawdopodobną lub hipotetyczną w teraźniejszości.'
+        },
+        {
+          before: 'Los niños',
+          verb: 'jugar',
+          after: 'en el parque mientras sus madres charlaban.',
+          answer: ['jugaban'],
+          explanation:
+            'Używamy czasu przeszłego niedokonanego (pretérito imperfecto), bo opisuje czynność ciągłą lub nawykową w przeszłości. <em>Jugar</em> → <strong>jugaban</strong> (3. osoba liczby mnogiej). Imperfecto to «tło» wydarzeń – wyraża to, co trwało, podczas gdy indefinido opisuje zdarzenia punktowe.'
+        },
+        {
+          before: 'Mañana',
+          verb: 'salir',
+          after: 'de viaje muy temprano, antes del amanecer.',
+          answer: ['salgo', 'saldré', 'voy a salir'],
+          explanation:
+            'Do wyrażenia przyszłości można użyć: czasu teraźniejszego (<strong>salgo</strong>), czasu przyszłego prostego (<strong>saldré</strong>) lub peryfrastycznego (<strong>voy a salir</strong>). Wszystkie trzy formy są poprawne; w języku potocznym najczęściej używa się czasu teraźniejszego lub peryfrastycznego.'
+        },
+        {
+          before: 'El profesor nos',
+          verb: 'pedir',
+          after: 'que entregáramos el trabajo antes del viernes.',
+          answer: ['pidió'],
+          explanation:
+            'Czasownik wyrażający prośbę lub polecenie (<em>pedir</em>) w pretérito indefinido, po którym następuje «que» + subjuntivo. 3. osoba liczby pojedynczej indefinido czasownika <em>pedir</em> (nieregularny, e→i) to <strong>pidió</strong>, a nie «pedió».'
+        },
+        {
+          before: 'Todos los veranos',
+          verb: 'viajar',
+          after: 'a la playa cuando era pequeño.',
+          answer: ['viajaba'],
+          explanation:
+            '«Todos los veranos» wskazuje na nawyk w przeszłości, dlatego używamy pretérito imperfecto: <em>viajar</em> → <strong>viajaba</strong> (1. osoba liczby pojedynczej). Imperfecto wyraża czynności powtarzające się lub nawykowe w przeszłości.'
+        },
+        {
+          before: '¡',
+          verb: 'escuchar',
+          after: 'con atención las instrucciones antes de empezar!',
+          answer: ['Escuchad', 'escuchad'],
+          explanation:
+            'Zdanie to rozkaz skierowany do wielu osób (vosotros). Używamy trybu rozkazującego twierdzącego (imperativo afirmativo) w 2. osobie liczby mnogiej: <em>escuchar</em> → <strong>escuchad</strong>. Tworzy się go, odejmując –r od bezokolicznika i dodając –d.'
+        },
+        {
+          before: 'Espero que tú',
+          verb: 'aprobar',
+          after: 'todos los exámenes este trimestre.',
+          answer: ['apruebes'],
+          explanation:
+            'Czasownik «esperar» wyraża życzenie, więc zdanie podrzędne wymaga trybu łączącego (subjuntivo). <em>Aprobar</em> (o→ue) w presente de subjuntivo, 2. osoba liczby pojedynczej: <strong>apruebes</strong>. W tych osobach, gdzie sylaba jest akcentowana, o zmienia się w ue.'
+        },
+        {
+          before: 'Cuando era joven, mi abuela',
+          verb: 'cantar',
+          after: 'canciones populares cada noche.',
+          answer: ['cantaba'],
+          explanation:
+            'Opis zwyczaju w przeszłości: używamy pretérito imperfecto. <em>Cantar</em> → <strong>cantaba</strong> (3. osoba liczby pojedynczej, imperfecto). Czasowniki I koniugacji (-ar) tworzą imperfecto za pomocą końcówek: -aba, -abas, -aba, -ábamos, -abais, -aban.'
+        },
+        {
+          before: 'El médico me dijo que',
+          verb: 'hacer',
+          after: 'más ejercicio y comer mejor.',
+          answer: ['hiciera', 'hiciese'],
+          explanation:
+            'Mowa zależna z czasownikiem wprowadzającym w czasie przeszłym: zdanie podrzędne wymaga imperfecto de subjuntivo. <em>Hacer</em> (nieregularny) → <strong>hiciera</strong> lub <strong>hiciese</strong>. Obie końcówki (-ra / -se) są poprawne i równoważne.'
+        },
+        {
+          before: 'Tú no',
+          verb: 'haber',
+          after: 'dicho eso; ahora todo está mal.',
+          answer: ['habías', 'deberías haber'],
+          explanation:
+            'Wyrażenie wyrzutu lub nagany w przeszłości tworzy się za pomocą czasu zaprzeszłego: <strong>no habías dicho</strong> (= «nie powiedziałeś/aś i to był błąd»), lub peryfrastycznie: <strong>no deberías haber dicho</strong>. Obie formy wyrażają krytykę za przeszłe działanie.'
+        },
+        {
+          before: 'Antes de que',
+          verb: 'llegar',
+          after: 'los invitados, preparamos la mesa.',
+          answer: ['llegaran', 'llegasen'],
+          explanation:
+            'Spójnik «antes de que» zawsze wymaga trybu łączącego (subjuntivo). Ponieważ czasownik główny jest w czasie przeszłym, używamy imperfecto de subjuntivo: <em>llegar</em> → <strong>llegaran</strong> lub <strong>llegasen</strong>. Obie formy są równoważne.'
+        },
+        {
+          before: '¿Tú',
+          verb: 'ver',
+          after: 'la película que te recomendé la semana pasada?',
+          answer: ['has visto', 'viste'],
+          explanation:
+            'W Hiszpanii z wyrażeniem «la semana pasada» używa się zazwyczaj indefinido (<strong>viste</strong>); w niektórych odmianach spotyka się też pretérito perfecto (<strong>has visto</strong>). W Ameryce Łacińskiej prawie zawsze preferuje się indefinido.'
+        },
+        {
+          before: 'Si hubiera sabido la verdad,',
+          verb: 'decir',
+          after: 'algo antes.',
+          answer: ['habría dicho', 'hubiese dicho', 'hubiera dicho'],
+          explanation:
+            'Zdanie warunkowe typu 3 (nierealne w przeszłości): «si + pluscuamperfecto de subjuntivo, + condicional compuesto lub pluscuamperfecto de subjuntivo». <em>Decir</em> → <strong>habría dicho</strong> (lub <strong>hubiera/hubiese dicho</strong>). Wyraża sytuację, która nie zaistniała w przeszłości.'
+        },
+        {
+          before: 'El libro',
+          verb: 'estar',
+          after: 'encima de la mesa cuando llegué.',
+          answer: ['estaba'],
+          explanation:
+            'Opis stanu w przeszłości: używamy pretérito imperfecto. <em>Estar</em> → <strong>estaba</strong> (3. osoba liczby pojedynczej). Imperfecto opisuje tu okoliczność lub sytuację, która istniała w danym momencie przeszłości.'
+        },
+        {
+          before: 'Es importante que los alumnos',
+          verb: 'leer',
+          after: 'más libros durante el curso.',
+          answer: ['lean'],
+          explanation:
+            '«Es importante que» wyraża ocenę i wymaga trybu łączącego (subjuntivo) w zdaniu podrzędnym. <em>Leer</em> w presente de subjuntivo, 3. osoba liczby mnogiej: <strong>lean</strong>. Subjuntivo pojawia się po bezosobowych wyrażeniach wartościujących, takich jak potrzeba czy życzenie.'
+        },
+        {
+          before: 'Esta mañana me',
+          verb: 'despertar',
+          after: 'tardísimo y casi pierdo el autobús.',
+          answer: ['desperté', 'he despertado'],
+          explanation:
+            'Z wyrażeniem «esta mañana» można użyć indefinido (<strong>desperté</strong>) lub pretérito perfecto (<strong>me he despertado</strong>), zależnie od odmiany języka hiszpańskiego. W centralnej Hiszpanii preferuje się czas perfecto; w większości krajów Ameryki Łacińskiej – indefinido.'
+        }
+      ]
+
+      /* ──────────────────────────────────────────────────────────
+   RENDER
+────────────────────────────────────────────────────────── */
+      const container = document.getElementById('exercises-container')
+
+      exercises.forEach((ex, i) => {
+        const card = document.createElement('div')
+        card.className = 'exercise-card'
+        card.id = `card-${i}`
+
+        // Badge number
+        const badge = document.createElement('div')
+        badge.className = 'ex-number'
+        badge.textContent = `Ejercicio ${i + 1}`
+        card.appendChild(badge)
+
+        // Sentence wrapper
+        const sentence = document.createElement('div')
+        sentence.className = 'sentence'
+
+        // Before text
+        if (ex.before) {
+          const sp = document.createElement('span')
+          sp.textContent = ex.before + ' '
+          sentence.appendChild(sp)
+        }
+
+        // Hint (infinitive)
+        const hint = document.createElement('span')
+        hint.className = 'hint-verb'
+        hint.textContent = `(${ex.verb}) `
+        sentence.appendChild(hint)
+
+        // Input
+        const input = document.createElement('input')
+        input.type = 'text'
+        input.className = 'fill-input'
+        input.setAttribute('autocomplete', 'off')
+        input.setAttribute('autocorrect', 'off')
+        input.setAttribute('autocapitalize', 'off')
+        input.setAttribute('spellcheck', 'false')
+        input.setAttribute('placeholder', '…')
+        input.dataset.index = i
+        sentence.appendChild(input)
+
+        // After text
+        if (ex.after) {
+          const sp2 = document.createElement('span')
+          sp2.textContent = ' ' + ex.after
+          sentence.appendChild(sp2)
+        }
+
+        card.appendChild(sentence)
+
+        // Feedback div (hidden)
+        const fb = document.createElement('div')
+        fb.className = 'feedback'
+        fb.id = `feedback-${i}`
+        card.appendChild(fb)
+
+        container.appendChild(card)
+      })
+
+      /* ──────────────────────────────────────────────────────────
+   PROGRESS
+────────────────────────────────────────────────────────── */
+      function updateProgress() {
+        const inputs = document.querySelectorAll('.fill-input')
+        const filled = Array.from(inputs).filter(
+          (inp) => inp.value.trim() !== ''
+        ).length
+        document.getElementById('progress-text').textContent =
+          `${filled} / 20 completados`
+        document.getElementById('progress-fill').style.width =
+          (filled / 20) * 100 + '%'
+      }
+
+      document.addEventListener('input', updateProgress)
+
+      /* ──────────────────────────────────────────────────────────
+   CORRECTION
+────────────────────────────────────────────────────────── */
+      function normalise(str) {
+        return str
+          .trim()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '') // strip accents for comparison
+      }
+
+      document.getElementById('btn-correct').addEventListener('click', () => {
+        let correct = 0
+
+        exercises.forEach((ex, i) => {
+          const input = document.querySelector(`.fill-input[data-index="${i}"]`)
+          const card = document.getElementById(`card-${i}`)
+          const fb = document.getElementById(`feedback-${i}`)
+          const val = input.value.trim()
+
+          const isCorrect = ex.answer.some(
+            (a) => normalise(val) === normalise(a)
+          )
+
+          input.disabled = true
+
+          if (isCorrect) {
+            correct++
+            card.classList.remove('incorrect')
+            card.classList.add('correct')
+            input.classList.add('input-ok')
+            input.classList.remove('input-err')
+            fb.style.display = 'none'
+          } else {
+            card.classList.remove('correct')
+            card.classList.add('incorrect')
+            input.classList.add('input-err')
+            input.classList.remove('input-ok')
+
+            const acceptedStr = ex.answer.join(' / ')
+            fb.innerHTML = `
+        <span class="feedback-icon">❌</span>
+        <span>Tu respuesta: <strong>${val || '(sin respuesta)'}</strong></span><br>
+        <span>Respuesta correcta: <span class="correct-answer">${acceptedStr}</span></span>
+        <div class="explanation">💡 ${ex.explanation}</div>
+      `
+            fb.style.display = 'block'
+          }
+        })
+
+        // Score banner
+        const banner = document.getElementById('score-banner')
+        const scoreEl = document.getElementById('score-num')
+        const msgEl = document.getElementById('score-msg')
+
+        banner.style.display = 'block'
+        scoreEl.textContent = `${correct} / 20`
+
+        const pct = correct / 20
+        if (pct === 1)
+          msgEl.textContent = '¡Perfecto! Dominas todos los verbos. 🌟'
+        else if (pct >= 0.8)
+          msgEl.textContent = '¡Muy bien! Estás en el buen camino. 💪'
+        else if (pct >= 0.6)
+          msgEl.textContent =
+            'Bien, pero repasa los ejercicios marcados en rojo.'
+        else if (pct >= 0.4)
+          msgEl.textContent =
+            'Sigue practicando. Lee las explicaciones con atención.'
+        else
+          msgEl.textContent = 'No te desanimes. ¡La práctica hace al maestro!'
+
+        banner.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        document.getElementById('btn-correct').disabled = true
+      })
+
+      /* ──────────────────────────────────────────────────────────
+   RESET
+────────────────────────────────────────────────────────── */
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        document.querySelectorAll('.fill-input').forEach((inp) => {
+          inp.value = ''
+          inp.disabled = false
+          inp.classList.remove('input-ok', 'input-err')
+        })
+        document.querySelectorAll('.exercise-card').forEach((card) => {
+          card.classList.remove('correct', 'incorrect')
+        })
+        document.querySelectorAll('.feedback').forEach((fb) => {
+          fb.style.display = 'none'
+        })
+        document.getElementById('score-banner').style.display = 'none'
+        document.getElementById('btn-correct').disabled = false
+        updateProgress()
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      })
+
+      // Init progress
+      updateProgress()
+    </script>
+  </body>
+</html>

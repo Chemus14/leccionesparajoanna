@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1.0"
+    />
+    <title>EspañolPL – Portal de Español</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="css/portal.css"
+    />
+    <style>
+      .hero {
+        padding: 5rem 0 4rem;
+        text-align: center;
+        position: relative;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: -80px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 700px;
+        height: 600px;
+        background: radial-gradient(
+          ellipse,
+          rgba(232, 69, 69, 0.1) 0%,
+          transparent 65%
+        );
+        pointer-events: none;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--muted);
+        padding: 0.35rem 1rem;
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.05em;
+      }
+      .hero h1 {
+        font-family: 'Fraunces', serif;
+        font-size: clamp(2.6rem, 6vw, 4.8rem);
+        font-weight: 900;
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+        margin-bottom: 1rem;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .hero-sub {
+        font-size: 1.05rem;
+        color: var(--muted);
+        max-width: 480px;
+        margin: 0 auto 2.2rem;
+        line-height: 1.8;
+        font-weight: 300;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 0.9rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .hero-tags {
+        display: flex;
+        gap: 0.6rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 1.8rem;
+      }
+      .hero-tag {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.74rem;
+        padding: 0.28rem 0.8rem;
+        border-radius: 999px;
+      }
+      .portal-section {
+        padding: 3.5rem 0;
+        border-top: 1px solid var(--border);
+      }
+      #vocab-section {
+        padding: 3.5rem 0 0;
+        border-top: 1px solid var(--border);
+      }
+      .demo-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.6rem 1.8rem;
+      }
+      .demo-box-header {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+      .demo-box-header h3 {
+        font-family: 'Fraunces', serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+      .demo-box-badge {
+        font-size: 0.72rem;
+        background: var(--accent2);
+        color: #111;
+        font-weight: 700;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+      }
+      .demo-text {
+        font-size: 1rem;
+        line-height: 2.1;
+        color: var(--text2);
+        user-select: text;
+        cursor: text;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="portal-nav">
+      <a
+        class="logo"
+        href="index.html"
+        >Español<em>PL</em></a
+      >
+      <ul class="nav-links">
+        <li>
+          <a
+            href="index.html"
+            class="_portal_nav_link"
+            >Inicio</a
+          >
+        </li>
+        <li>
+          <a
+            href="gramatica.html"
+            class="_portal_nav_link"
+            >Gramática</a
+          >
+        </li>
+        <li>
+          <a
+            href="index.html#lexico"
+            class="_portal_nav_link"
+            >Léxico</a
+          >
+        </li>
+        <li>
+          <a
+            href="index.html#vocabulario"
+            class="_portal_nav_link"
+            >Vocabulario</a
+          >
+        </li>
+        <li>
+          <a
+            href="index.html#vocab-section"
+            class="_portal_nav_link"
+            >Mi caja 📦</a
+          >
+        </li>
+      </ul>
+      <div class="nav-right">
+        <a
+          class="nav-vocab-pill"
+          href="index.html#vocab-section"
+        >
+          📦&thinsp;Vocabulario
+          <span
+            class="pill-count"
+            id="_nav_vocab_count"
+            >0</span
+          >
+        </a>
+      </div>
+    </nav>
+
+    <div class="page-wrap">
+      <!-- HERO -->
+      <section class="hero fade-up">
+        <div class="hero-eyebrow">
+          🇪🇸 &nbsp;+&nbsp; 🇵🇱 &nbsp;·&nbsp; Portal educativo
+        </div>
+        <h1>Aprende <em>español</em><br />de forma activa</h1>
+        <p class="hero-sub">
+          Gramática, léxico y vocabulario para hispanohablantes polacos. Traduce
+          al instante y guarda las palabras que aprendes.
+        </p>
+        <div class="hero-cta">
+          <a
+            class="btn btn-primary"
+            href="gramatica.html"
+            >📐 Ejercicios de gramática</a
+          >
+          <a
+            class="btn btn-ghost"
+            href="#vocab-section"
+            >📦 Mi vocabulario</a
+          >
+        </div>
+        <div class="hero-tags">
+          <span class="hero-tag">Primaria → Bachillerato</span>
+          <span class="hero-tag">Explicaciones en polaco</span>
+          <span class="hero-tag">Traducción instantánea</span>
+          <span class="hero-tag">Vocabulario personal</span>
+        </div>
+      </section>
+
+      <!-- GRAMÁTICA -->
+      <section
+        class="portal-section"
+        id="gramatica"
+      >
+        <div class="section-heading">
+          <h2>📐 Gramática</h2>
+          <p>
+            Ejercicios organizados por nivel, desde 1.º de Primaria hasta 2.º de
+            Bachillerato.
+          </p>
+        </div>
+        <div class="grid-3">
+          <a
+            class="card"
+            href="gramatica.html"
+            style="--card-accent: #e84545"
+            ><div class="card-icon">📚</div>
+            <div class="card-title">Ejercicios por nivel</div>
+            <div class="card-desc">
+              Lista completa con buscador: verbos, tiempos, subjuntivo,
+              sintaxis… clasificados por curso escolar.
+            </div>
+            <div class="card-cta">Ver todos los niveles →</div></a
+          >
+          <a
+            class="card"
+            href="gramatica.html#eso2"
+            style="--card-accent: #f5a623"
+            ><div class="card-icon">⚡</div>
+            <div class="card-title">Verbos irregulares</div>
+            <div class="card-desc">
+              Tablas y ejercicios para dominar ser/estar, ir, haber, poder,
+              querer y los cambios vocálicos.
+            </div>
+            <div class="card-cta">ESO · Bachillerato →</div></a
+          >
+          <a
+            class="card"
+            href="gramatica.html#eso3"
+            style="--card-accent: #4a9eff"
+            ><div class="card-icon">🔗</div>
+            <div class="card-title">Oraciones subordinadas</div>
+            <div class="card-desc">
+              Subjuntivo, condicionales y discurso indirecto con explicaciones
+              en polaco.
+            </div>
+            <div class="card-cta">2.º ESO · Bachillerato →</div></a
+          >
+        </div>
+      </section>
+
+      <!-- LÉXICO -->
+      <section
+        class="portal-section"
+        id="lexico"
+      >
+        <div class="section-heading">
+          <h2>🔤 Léxico</h2>
+          <p>Vocabulario temático y estrategias de comprensión lectora.</p>
+        </div>
+        <div class="grid-3">
+          <a
+            class="card"
+            href="#"
+            style="--card-accent: #3ecf8e"
+            ><div class="card-icon">🏠</div>
+            <div class="card-title">Léxico cotidiano</div>
+            <div class="card-desc">
+              Familia, casa, trabajo y alimentación. Fichas con contexto y
+              ejercicios de uso.
+            </div>
+            <div class="card-cta">A1–B1 · Próximamente</div></a
+          >
+          <a
+            class="card"
+            href="#"
+            style="--card-accent: #a78bfa"
+            ><div class="card-icon">🌍</div>
+            <div class="card-title">Falsos amigos ES–PL</div>
+            <div class="card-desc">
+              Las palabras que más confunden a los hablantes polacos, con
+              ejemplos reales.
+            </div>
+            <div class="card-cta">Todos los niveles · Próximamente</div></a
+          >
+          <a
+            class="card"
+            href="#"
+            style="--card-accent: #f5a623"
+            ><div class="card-icon">📖</div>
+            <div class="card-title">Frases hechas y modismos</div>
+            <div class="card-desc">
+              Expresiones idiomáticas con equivalente en polaco cuando existe.
+            </div>
+            <div class="card-cta">B1–C1 · Próximamente</div></a
+          >
+        </div>
+      </section>
+
+      <!-- VOCABULARIO TEMÁTICO -->
+      <section
+        class="portal-section"
+        id="vocabulario"
+      >
+        <div class="section-heading">
+          <h2>🗂️ Vocabulario temático</h2>
+          <p>Colecciones de palabras por tema para aprender en contexto.</p>
+        </div>
+        <div class="grid-3">
+          <a
+            class="card"
+            href="#"
+            style="--card-accent: #e84545"
+            ><div class="card-icon">🏥</div>
+            <div class="card-title">Salud y cuerpo humano</div>
+            <div class="card-desc">
+              Vocabulario médico básico, síntomas y frases útiles para el
+              médico.
+            </div>
+            <div class="card-cta">A2–B1 · Próximamente</div></a
+          >
+          <a
+            class="card"
+            href="#"
+            style="--card-accent: #4a9eff"
+            ><div class="card-icon">🎓</div>
+            <div class="card-title">Vida académica</div>
+            <div class="card-desc">
+              El aula, los estudios, exámenes, materias y vocabulario
+              universitario.
+            </div>
+            <div class="card-cta">Primaria–Bach. · Próximamente</div></a
+          >
+          <a
+            class="card"
+            href="#"
+            style="--card-accent: #3ecf8e"
+            ><div class="card-icon">✈️</div>
+            <div class="card-title">Viajes y transporte</div>
+            <div class="card-desc">
+              Aeropuertos, hoteles, indicaciones y conversaciones de viaje.
+            </div>
+            <div class="card-cta">A2–B2 · Próximamente</div></a
+          >
+        </div>
+      </section>
+
+      <!-- TRADUCCIÓN DEMO -->
+      <section class="portal-section">
+        <div class="section-heading">
+          <h2>🖱️ Traducción instantánea</h2>
+          <p>
+            Selecciona cualquier palabra o frase del portal para traducirla y
+            guardarla.
+          </p>
+        </div>
+        <div class="translate-hint">
+          💡
+          <span
+            >Selecciona texto aquí abajo · pulsa <strong>Traducir</strong> ·
+            luego <strong>Guardar en vocabulario</strong></span
+          >
+        </div>
+        <div class="demo-box">
+          <div class="demo-box-header">
+            <h3>Texto de práctica</h3>
+            <span class="demo-box-badge">¡Selecciona palabras!</span>
+          </div>
+          <p class="demo-text">
+            La lengua española es una de las más habladas en el mundo, con más
+            de 500 millones de hablantes nativos. Aprender español abre puertas
+            a culturas ricas y diversas. La gramática española tiene sus
+            dificultades: los tiempos verbales, el subjuntivo y los verbos
+            irregulares son retos importantes para cualquier estudiante
+            extranjero. Sin embargo, con práctica constante y buenos materiales,
+            es posible alcanzar un nivel alto en poco tiempo. También puedes
+            seleccionar: mundo, culturas, gramática, práctica, vocabulario,
+            familia, trabajo, estudios, viajes, salud.
+          </p>
+        </div>
+      </section>
+
+      <!-- VOCAB BOX -->
+      <section id="vocab-section">
+        <div class="section-heading">
+          <h2>📦 Mi caja de vocabulario</h2>
+          <p>
+            Las palabras que traduces y guardas aparecen aquí. Se conservan
+            entre sesiones en el mismo navegador.
+          </p>
+        </div>
+        <div class="vocab-box">
+          <div class="vocab-box-header">
+            <h2>
+              Palabras guardadas
+              <span
+                class="vocab-badge"
+                id="_vocab_badge"
+                >0</span
+              >
+            </h2>
+            <div class="vocab-actions">
+              <button
+                class="vocab-btn"
+                onclick="exportVocab()"
+              >
+                ⬇ Exportar .txt
+              </button>
+              <button
+                class="vocab-btn danger"
+                onclick="clearAllVocab()"
+              >
+                🗑 Vaciar todo
+              </button>
+            </div>
+          </div>
+          <div
+            class="vocab-grid"
+            id="_vocab_grid"
+          ></div>
+        </div>
+      </section>
+    </div>
+    <!-- /page-wrap -->
+
+    <footer class="portal-footer">
+      <a
+        class="footer-logo"
+        href="index.html"
+        >Español<em>PL</em></a
+      >
+      <ul class="footer-links">
+        <li><a href="gramatica.html">Gramática</a></li>
+        <li><a href="#lexico">Léxico</a></li>
+        <li><a href="#vocab-section">Mi vocabulario</a></li>
+      </ul>
+      <p class="footer-copy">
+        Portal educativo de español para estudiantes polacos · Uso académico
+      </p>
+    </footer>
+
+    <script src="js/portal.js"></script>
+    <script>
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+      }
+
+      function renderVocabBox() {
+        const list = vocabLoad()
+        const grid = document.getElementById('_vocab_grid')
+        const badge = document.getElementById('_vocab_badge')
+        if (badge) badge.textContent = list.length
+        updateNavCount()
+        if (!grid) return
+        if (!list.length) {
+          grid.innerHTML = `<div class="vocab-empty"><span class="ve-icon">📭</span>Todavía no has guardado ninguna palabra.<br>Selecciona texto en cualquier parte del portal y pulsa <strong>«Traducir»</strong>.</div>`
+          return
+        }
+        grid.innerHTML = list
+          .map(
+            (item, i) => `
+    <div class="vocab-item">
+      <button class="vi-del" onclick="deleteItem(${i})" title="Eliminar">✕</button>
+      <div class="vi-word">${esc(item.word)}</div>
+      <div class="vi-tr">🇵🇱 ${esc(item.translation)}</div>
+      ${item.context ? `<div class="vi-ctx">«${esc(item.context)}»</div>` : ''}
+      <div class="vi-date">${item.date || ''}</div>
+    </div>`
+          )
+          .join('')
+      }
+
+      function deleteItem(i) {
+        vocabDelete(i)
+        renderVocabBox()
+        showToast('Palabra eliminada')
+      }
+      function clearAllVocab() {
+        if (!confirm('¿Vaciar toda la caja?')) return
+        vocabClear()
+        renderVocabBox()
+        showToast('Caja vaciada')
+      }
+      function exportVocab() {
+        const list = vocabLoad()
+        if (!list.length) {
+          showToast('No hay palabras guardadas', 'err')
+          return
+        }
+        const txt = ['Español\tPolski\tContexto']
+          .concat(
+            list.map((v) => `${v.word}\t${v.translation}\t${v.context || ''}`)
+          )
+          .join('\n')
+        const a = document.createElement('a')
+        a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt)
+        a.download = 'mi-vocabulario-espanolpl.txt'
+        a.click()
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderVocabBox()
+        // re-render when tooltip saves a word
+        document.addEventListener('_vocabUpdated', renderVocabBox)
+      })
+    </script>
+  </body>
+</html>
